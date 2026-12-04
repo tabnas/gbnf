@@ -3,6 +3,8 @@
 <!-- tabnas-badges -->
 [![npm](https://tabnas.github.io/status/badges/gbnf-npm.svg)](https://www.npmjs.com/package/@tabnas/gbnf)
 [![CI](https://github.com/tabnas/gbnf/actions/workflows/ci.yml/badge.svg)](https://github.com/tabnas/gbnf/actions/workflows/ci.yml)
+[![go](https://tabnas.github.io/status/badges/gbnf-go.svg)](https://pkg.go.dev/github.com/tabnas/gbnf/go)
+[![crates.io](https://tabnas.github.io/status/badges/gbnf-crate.svg)](https://crates.io/crates/tabnas-gbnf)
 [![tabnas standard](https://tabnas.github.io/status/badges/gbnf-standard.svg)](https://tabnas.github.io/status/)
 <!-- /tabnas-badges -->
 
