@@ -40,12 +40,8 @@ cargo add tabnas-gbnf tabnas-parser
 ```
 
 In this repository, `Cargo.toml` takes the engine and the shared compiler
-by path from sibling checkouts of
-[`tabnas/parser`](https://github.com/tabnas/parser) and
-[`tabnas/bnf`](https://github.com/tabnas/bnf) instead, and the tests take
-`tabnas-abnf` the same way. The release workflow swaps those paths for
-crates.io versions, and drops the test-only one, when it publishes this
-crate.
+from crates.io in the same way, and the tests take `tabnas-abnf` from
+there too, at the versions `Cargo.lock` records.
 
 ## Compile a grammar and check a string
 

@@ -6,9 +6,11 @@
 # Go releases are `go/v*` tags served by the module proxy (see
 # .github/workflows), so publish-go stays an echo.
 #
-# TypeScript and Go build against the published @tabnas siblings (npm, the
-# Go proxy); admin/scripts/link.sh can point them at local checkouts instead
-# (node_modules symlinks + a go.work one level up).
+# Every runtime builds against the published @tabnas packages, at the
+# versions the manifests and lockfiles name: npm, the Go module proxy and
+# crates.io. admin/scripts/link.sh can point TypeScript and Go at local
+# checkouts for local work (node_modules symlinks + a go.work one level up);
+# that wiring is never committed.
 
 .PHONY: all build test clean build-ts build-go build-rs \
         test-ts test-go test-rs clean-ts clean-go clean-rs version-rs \
@@ -52,11 +54,9 @@ publish-go:
 
 # --- Rust (crate in rs/) ---
 #
-# The engine and the shared compiler are PATH dependencies on sibling
-# checkouts (tabnas/parser and tabnas/bnf), and tabnas/abnf is a
-# dev-dependency. All three are on crates.io, but rs/Cargo.toml takes them
-# by path, so clone all three beside this repository first.
-# `ci/rust/run.sh` is the full gate.
+# The engine and the shared compiler come from crates.io (tabnas-parser,
+# tabnas-bnf), and tabnas-abnf is a dev-dependency from there too, at the
+# versions rs/Cargo.lock records. `ci/rust/run.sh` is the full gate.
 build-rs:
 	cd rs && cargo build --all-targets
 

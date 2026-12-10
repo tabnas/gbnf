@@ -20,7 +20,7 @@ GBNF text ──parse_gbnf──▶ tabnas_bnf::Grammar ──emit_grammar_spec�
 Everything downstream of the IR (desugaring, left-recursion elimination,
 tail repeats, probe dispatch, literal lifting, token allocation,
 first-set analysis, chain emission) lives in
-[`tabnas-bnf`](../../bnf/rs). A defect in the emitted grammar is almost
+[`tabnas-bnf`](https://crates.io/crates/tabnas-bnf). A defect in the emitted grammar is almost
 always a defect there, not here, and the fix belongs there, proven
 against the ABNF suite, which exercises the shared compiler hardest.
 `../AGENTS.md` rule 2 says the same and it applies to this crate
@@ -200,8 +200,8 @@ cargo fmt --check
 ```
 
 `make test-rs` from the repository root runs the first four.
-`ci/rust/run.sh` is the full gate, including the lockfile check, and is
-what `.github/workflows/rust.yml` runs.
+`ci/rust/run.sh` is the full gate, every cargo command `--locked` against
+the committed `Cargo.lock`, and is what `.github/workflows/rust.yml` runs.
 
 The corpus and live suites parse real samples against real grammars on
 the unoptimised profile and cost seconds rather than milliseconds. Do not
